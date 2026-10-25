@@ -51,14 +51,26 @@
     (pkgs-stable.php85.buildEnv {
       extensions = ({ enabled, all }: enabled ++ (with all; [
         redis
+        xdebug
       ]));
       extraConfig = ''
         memory_limit = 2G
         max_execution_time = 120
         upload_max_filesize = 1G
+        xdebug.mode = debug
+        xdebug.start_with_request = yes
+        xdebug.client_port = 9003
+        xdebug.client_host = 127.0.0.1
       '';
     })
     pkgs-stable.php85Packages.composer
+    pkgs-stable.symfony-cli
+    pkgs-stable.ddev
+    
+    pkgs-stable.gcc
+    pkgs-stable.gnumake
+
+    (pkgs-stable.lib.lowPrio pkgs-stable.ollama)
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -107,6 +119,7 @@
 
   home.shellAliases = {
     ls = "lsd";
+    nix-switch = "home-manager switch --flake ~/.config/home-manager#fahlevi";
   };
 
   # Let Home Manager install and manage itself.
