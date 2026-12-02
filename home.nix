@@ -75,8 +75,6 @@
     pkgs-stable.gnumake
 
     (pkgs-stable.lib.lowPrio pkgs-stable.ollama)
-
-    pkgs.tmux
   ];
 
   myModules.tmux = {

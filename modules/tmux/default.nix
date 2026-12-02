@@ -6,7 +6,7 @@ in
 {
   imports = [
     ./keybinds.nix
-    ./plugins.nix
+    ./nord.nix
   ];
 
   options.myModules.tmux = {
