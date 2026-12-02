@@ -31,8 +31,15 @@ in
 
       # Mengaktifkan dukungan True Color (RGB) untuk Neovim / tema modern
       extraConfig = lib.mkMerge [
+        # (lib.mkBefore ''
+        #   set -ag terminal-overrides ",xterm-256color:RGB"
+        #   setw -g pane-base-index 1
+        #   set -g renumber-windows on
+        # '')
+
         (lib.mkBefore ''
-          set -ag terminal-overrides ",xterm-256color:RGB"
+          set -ga terminal-overrides ",xterm-256color:Tc"
+          set -ga terminal-overrides ",*256col*:Tc"
           setw -g pane-base-index 1
           set -g renumber-windows on
         '')
