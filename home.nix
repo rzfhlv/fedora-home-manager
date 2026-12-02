@@ -1,6 +1,10 @@
 { config, pkgs, pkgs-stable, ... }:
 
 {
+  imports = [
+    ./modules/tmux
+  ];
+
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
   home.username = "fahlevi";
@@ -71,7 +75,14 @@
     pkgs-stable.gnumake
 
     (pkgs-stable.lib.lowPrio pkgs-stable.ollama)
+
+    pkgs.tmux
   ];
+
+  myModules.tmux = {
+    enable = true;
+    prefix = "C-b";
+  };
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
