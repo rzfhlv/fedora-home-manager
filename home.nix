@@ -49,7 +49,15 @@
     pkgs.nerd-fonts.jetbrains-mono
     pkgs.nerd-fonts.meslo-lg
 
+    # Go Development Tools
     pkgs-stable.go
+    pkgs-stable.gotools
+
+    # Go LSP, Debugger & Linter
+    pkgs-stable.gopls
+    pkgs-stable.delve
+    pkgs-stable.golangci-lint
+
     pkgs-stable.nodejs
     pkgs-stable.pnpm
 
@@ -76,6 +84,18 @@
     pkgs-stable.gnumake
 
     (pkgs-stable.lib.lowPrio pkgs-stable.ollama)
+
+    # Compiler & Main Package Manager
+    pkgs-stable.rustc
+    pkgs-stable.cargo
+
+    # Tools Standard Rust Development
+    pkgs-stable.rustfmt
+    pkgs-stable.clippy
+    pkgs-stable.rust-analyzer
+
+    # Linker
+    pkgs-stable.pkg-config
   ];
 
   myModules.tmux = {
@@ -125,14 +145,16 @@
   home.sessionVariables = {
     # EDITOR = "emacs";
     TERM = "xterm-256color";
-    GOPATH="/home/fahlevi/www/go";
+    GOPATH = "$HOME/www/go";
+    RUST_SRC_PATH = "${pkgs-stable.rust.packages.stable.rustPlatform.rustLibSrc}";
   };
 
   home.sessionPath = [
-    "/home/fahlevi/.local/bin"
-    "/home/fahlevi/www/go/bin"
-    "/home/fahlevi/.config/composer/vendor/bin"
-    "/home/fahlevi/.opencode/bin"
+    "$HOME/.local/bin"
+    "$HOME/www/go/bin"
+    "$HOME/.config/composer/vendor/bin"
+    "$HOME/.opencode/bin"
+    "$HOME/.cargo/bin"
   ];
 
   home.shellAliases = {
