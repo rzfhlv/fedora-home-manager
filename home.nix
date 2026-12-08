@@ -57,6 +57,7 @@
     pkgs-stable.gopls
     pkgs-stable.delve
     pkgs-stable.golangci-lint
+    pkgs-stable.gofumpt
 
     pkgs-stable.nodejs
     pkgs-stable.pnpm
@@ -96,6 +97,26 @@
 
     # Linker
     pkgs-stable.pkg-config
+
+    # LazzyVim
+    pkgs.lazygit
+    pkgs.tree-sitter
+    pkgs.ripgrep
+    pkgs.fd
+    pkgs.fzf
+    pkgs.lua-language-server
+    pkgs.stylua
+    pkgs.nil
+    pkgs.nixfmt
+
+    pkgs-stable.intelephense
+    pkgs-stable.php85Packages.php-cs-fixer
+
+    pkgs-stable.vtsls
+    pkgs-stable.vue-language-server
+    pkgs-stable.vscode-langservers-extracted
+    pkgs-stable.tailwindcss-language-server
+    pkgs-stable.prettierd
   ];
 
   myModules.tmux = {
