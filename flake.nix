@@ -15,7 +15,11 @@
     { nixpkgs, home-manager, nixpkgs-stable, ... }:
     let
       system = "x86_64-linux";
-      pkgs = nixpkgs.legacyPackages.${system};
+      # pkgs = nixpkgs.legacyPackages.${system};
+      pkgs = import nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
       pkgs-stable = nixpkgs-stable.legacyPackages.${system};
     in
     {
