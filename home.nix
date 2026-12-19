@@ -109,7 +109,7 @@
     pkgs.nil
     pkgs.nixfmt
 
-    pkgs-stable.intelephense
+    # pkgs-stable.intelephense
     pkgs-stable.php85Packages.php-cs-fixer
 
     pkgs-stable.vtsls
@@ -186,7 +186,12 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+  };
   programs.starship = {
     enable = true;
     enableZshIntegration = true;
